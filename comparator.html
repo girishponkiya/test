@@ -313,18 +313,22 @@ body {
 
 #notes-panel {
   position: fixed;
-  right: 0; top: 0; bottom: 0;
-  width: 320px;
+  right: 0; top: 60px;
+  width: 320px; height: 72vh;
+  min-height: 280px;
   z-index: 9001;
   background: #0f172a;
-  border-left: 1px solid #1e40af;
-  display: flex;
+  border: 1px solid #1e40af;
+  border-radius: 6px 0 0 6px;
+  display: none;
   flex-direction: column;
   font-family: 'Inter', Arial, sans-serif;
-  transform: translateX(100%);
-  transition: transform 0.2s ease;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.5);
 }
-#notes-panel.open { transform: translateX(0); }
+#notes-panel.open { display: flex; }
+#notes-panel.dragging { border-radius: 6px; }
+.notes-header { cursor: grab; user-select: none; }
+.notes-header.dragging-active { cursor: grabbing; }
 
 .notes-header {
   background: #1e293b;
@@ -351,15 +355,34 @@ body {
 }
 .notes-insert-btn:hover { background: #334155; }
 
-#notes-textarea {
+#notes-content {
   flex: 1;
   background: #0f172a; color: #e2e8f0;
   border: none; border-top: 1px solid #1e293b;
   padding: 10px 14px;
-  font-family: 'Courier New', monospace; font-size: 8.5pt; line-height: 1.6;
-  resize: none; outline: none;
+  font-family: 'Courier New', monospace; font-size: 8.5pt; line-height: 1.7;
+  outline: none; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-word;
+  caret-color: #60a5fa;
 }
-#notes-textarea::placeholder { color: #334155; }
+#notes-content:empty::before {
+  content: 'Type feedback here…\A\ALabels auto-insert when you switch styles.';
+  white-space: pre; color: #334155; pointer-events: none;
+}
+
+/* Label lines — visually distinct from user text */
+#notes-content .note-label {
+  display: block;
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 7.5pt;
+  letter-spacing: 0.05em;
+  border-left: 2px solid #2563eb;
+  padding-left: 6px;
+  margin: 8px 0 3px;
+  line-height: 1.5;
+  cursor: default;
+}
 
 .notes-actions { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #1e293b; flex-shrink: 0; }
 .notes-action-btn {
@@ -454,12 +477,8 @@ body {
     <span class="notes-header-title">Feedback Notes</span>
     <button class="notes-close-btn" onclick="closeNotes()" title="Close">×</button>
   </div>
-  <div class="notes-pair-label">
-    Current comparison:<br>
-    <strong id="notes-pair-display">—</strong>
-  </div>
-  <button class="notes-insert-btn" onclick="insertLabel()">📌 Insert label</button>
-  <textarea id="notes-textarea" placeholder="Type feedback here…&#10;&#10;Click &#34;📌 Insert label&#34; to mark a new comparison."></textarea>
+  <button class="notes-insert-btn" onclick="insertLabel()">📌 Force new label</button>
+  <div id="notes-content" contenteditable="true" spellcheck="false"></div>
   <div class="notes-actions">
     <button class="notes-action-btn" id="notes-copy-btn" onclick="copyNotes()">Copy All</button>
     <button class="notes-action-btn" id="notes-clear-btn" onclick="clearNotes()">Clear</button>
@@ -543,17 +562,13 @@ window.addEventListener('DOMContentLoaded', function() {
   });
 
   window.addEventListener('beforeunload', function(e) {
-    var ta = document.getElementById('notes-textarea');
-    if (ta && ta.value.trim() && !notesCopied) e.returnValue = '';
+    var div = notesDiv();
+    if (div && div.textContent.trim() && !notesCopied) e.returnValue = '';
   });
 
-  var ta = document.getElementById('notes-textarea');
-  if (ta) {
-    ta.addEventListener('input', function() {
-      localStorage.setItem('comparator_notes', ta.value);
-      notesCopied = false;
-      updateNotesTab();
-    });
+  var nc = document.getElementById('notes-content');
+  if (nc) {
+    nc.addEventListener('input', function() { saveNotes(); });
   }
 });
 
@@ -665,7 +680,7 @@ function loadIframe(side) {
     '&order='    + encodeURIComponent(v.order);
 
   document.getElementById(side + '-frame').src = 'html/' + s.file + '.html?' + params;
-  updatePairLabel();
+  autoUpdateLabel(false);
 }
 
 // ── IFRAME CALLBACKS ─────────────────────────────────────────
@@ -749,70 +764,120 @@ function resetDefaults() {
 }
 
 // ── PAIR LABEL ───────────────────────────────────────────────
-function getPairLabel() {
-  var lS = STYLES[state.left.styleIdx];
-  var rS = STYLES[state.right.styleIdx];
-  var lKey = getPresetKey(state.left.variants);
-  var rKey = getPresetKey(state.right.variants);
-  function fmt(s, k) {
-    var name = s ? s.label.replace(/^Style \d+ — /, '').replace(/ \(.*/, '') : '?';
-    var pk = k === 'custom' ? 'Custom' : k.charAt(0).toUpperCase() + k.slice(1);
-    return name + ' · ' + pk;
+function getVariantDesc(variants) {
+  var key = getPresetKey(variants);
+  if (key !== 'custom') {
+    return key.charAt(0).toUpperCase() + key.slice(1);
   }
-  return fmt(lS, lKey) + '  vs  ' + fmt(rS, rKey);
+  // Custom: show all dim option labels, space-separated
+  var parts = DIMS.map(function(dim) {
+    var src = dim.src();
+    var val = variants[dim.key];
+    return src.labels && src.labels[val] ? src.labels[val] : val;
+  });
+  return 'Custom [' + parts.join(' · ') + ']';
 }
 
-function updatePairLabel() {
-  var el = document.getElementById('notes-pair-display');
-  if (el) el.textContent = getPairLabel();
+function getPairLabel() {
+  var lS  = STYLES[state.left.styleIdx];
+  var rS  = STYLES[state.right.styleIdx];
+  var lDesc = getVariantDesc(state.left.variants);
+  var rDesc = getVariantDesc(state.right.variants);
+  function styleName(s) { return s ? s.label.replace(/^Style \d+ — /, '').replace(/ \(.*/, '') : '?'; }
+  return styleName(lS) + ' · ' + lDesc + '  vs  ' + styleName(rS) + ' · ' + rDesc;
 }
 
 // ── NOTES ────────────────────────────────────────────────────
 var notesCopied = false;
 
-function loadNotesFromStorage() {
-  var saved = localStorage.getItem('comparator_notes');
-  if (saved) {
-    document.getElementById('notes-textarea').value = saved;
-    updateNotesTab();
-  }
-}
+function notesDiv() { return document.getElementById('notes-content'); }
 
-function updateNotesTab() {
-  var ta = document.getElementById('notes-textarea');
-  var tab = document.getElementById('notes-tab');
-  if (ta && tab) {
-    if (ta.value.trim()) tab.classList.add('has-notes');
-    else tab.classList.remove('has-notes');
-  }
-}
-
-function openNotes() {
-  document.getElementById('notes-panel').classList.add('open');
-  document.getElementById('notes-tab').style.display = 'none';
-  updatePairLabel();
-}
-
-function closeNotes() {
-  document.getElementById('notes-panel').classList.remove('open');
-  document.getElementById('notes-tab').style.display = '';
-}
-
-function insertLabel() {
-  var ta = document.getElementById('notes-textarea');
-  var label = '\n--- ' + getPairLabel() + ' ---\n';
-  ta.value += label;
-  ta.scrollTop = ta.scrollHeight;
-  ta.focus();
-  localStorage.setItem('comparator_notes', ta.value);
+function saveNotes() {
+  localStorage.setItem('comparator_notes_html', notesDiv().innerHTML);
   notesCopied = false;
   updateNotesTab();
 }
 
+function loadNotesFromStorage() {
+  var saved = localStorage.getItem('comparator_notes_html');
+  if (saved) { notesDiv().innerHTML = saved; updateNotesTab(); }
+}
+
+function updateNotesTab() {
+  var div = notesDiv();
+  var tab = document.getElementById('notes-tab');
+  if (div && tab) {
+    if (div.textContent.trim()) tab.classList.add('has-notes');
+    else tab.classList.remove('has-notes');
+  }
+}
+
+// Auto-insert label; force=true always appends, force=false replaces if last label is empty
+function autoUpdateLabel(force) {
+  var div = notesDiv();
+  var labelText = getPairLabel();
+
+  if (!force) {
+    // Find last .note-label node
+    var labels = div.querySelectorAll('.note-label');
+    var last = labels[labels.length - 1];
+    if (last) {
+      // Check if any non-whitespace content after it
+      var hasContent = false;
+      var node = last.nextSibling;
+      while (node) {
+        if (node.textContent && node.textContent.replace(/[\s​]/g, '') !== '') {
+          hasContent = true; break;
+        }
+        node = node.nextSibling;
+      }
+      if (!hasContent) {
+        // Replace — just update text, don't add new node
+        last.textContent = labelText;
+        saveNotes();
+        return;
+      }
+    }
+  }
+
+  // Append new label + empty editable line after it
+  var labelEl = document.createElement('div');
+  labelEl.className = 'note-label';
+  labelEl.setAttribute('data-label', 'true');
+  labelEl.setAttribute('contenteditable', 'false');
+  labelEl.textContent = labelText;
+
+  var spacer = document.createElement('div');
+  spacer.innerHTML = '<br>';
+
+  div.appendChild(labelEl);
+  div.appendChild(spacer);
+  div.scrollTop = div.scrollHeight;
+  saveNotes();
+}
+
+// "Force new label" button — always appends regardless of empty check
+function insertLabel() {
+  autoUpdateLabel(true);
+  notesDiv().focus();
+}
+
 function copyNotes() {
-  var ta = document.getElementById('notes-textarea');
+  var div = notesDiv();
   var btn = document.getElementById('notes-copy-btn');
-  navigator.clipboard.writeText(ta.value).then(function() {
+  // Serialize: label nodes → "--- text ---\n\n", others → plain text
+  var lines = [];
+  div.childNodes.forEach(function(node) {
+    if (node.nodeType === 1 && node.classList && node.classList.contains('note-label')) {
+      if (lines.length) lines.push('');
+      lines.push('--- ' + node.textContent + ' ---');
+      lines.push('');
+    } else {
+      lines.push(node.textContent || '');
+    }
+  });
+  var plain = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  navigator.clipboard.writeText(plain).then(function() {
     notesCopied = true;
     btn.textContent = 'Copied ✓';
     setTimeout(function() { btn.textContent = 'Copy All'; }, 1600);
@@ -821,11 +886,65 @@ function copyNotes() {
 
 function clearNotes() {
   if (!confirm('Clear all notes? This cannot be undone.')) return;
-  document.getElementById('notes-textarea').value = '';
-  localStorage.removeItem('comparator_notes');
+  notesDiv().innerHTML = '';
+  localStorage.removeItem('comparator_notes_html');
   notesCopied = false;
   updateNotesTab();
 }
+
+function openNotes() {
+  document.getElementById('notes-panel').classList.add('open');
+  document.getElementById('notes-tab').style.display = 'none';
+}
+
+function closeNotes() {
+  document.getElementById('notes-panel').classList.remove('open');
+  document.getElementById('notes-tab').style.display = '';
+}
+
+// ── DRAG ─────────────────────────────────────────────────────
+(function() {
+  var panel, header, dragOffX, dragOffY, isDragging = false;
+
+  window.addEventListener('DOMContentLoaded', function() {
+    panel  = document.getElementById('notes-panel');
+    header = panel.querySelector('.notes-header');
+
+    header.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      isDragging = true;
+      var rect = panel.getBoundingClientRect();
+      dragOffX = e.clientX - rect.left;
+      dragOffY = e.clientY - rect.top;
+      // Switch from right-anchored to left-anchored absolute position
+      panel.style.left   = rect.left + 'px';
+      panel.style.top    = rect.top  + 'px';
+      panel.style.right  = 'auto';
+      panel.style.bottom = 'auto';
+      panel.classList.add('dragging');
+      header.classList.add('dragging-active');
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+      var x = e.clientX - dragOffX;
+      var y = e.clientY - dragOffY;
+      // Clamp to viewport
+      x = Math.max(0, Math.min(x, window.innerWidth  - panel.offsetWidth));
+      y = Math.max(0, Math.min(y, window.innerHeight - panel.offsetHeight));
+      panel.style.left = x + 'px';
+      panel.style.top  = y + 'px';
+    });
+
+    document.addEventListener('mouseup', function() {
+      if (!isDragging) return;
+      isDragging = false;
+      panel.classList.remove('dragging');
+      header.classList.remove('dragging-active');
+    });
+  });
+})();
 </script>
 </body>
 </html>
