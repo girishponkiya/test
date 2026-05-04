@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Style Comparator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #0f172a;
+  color: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 8px 16px 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Row 1: title + reset */
+.topbar-row1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 7px;
+}
+
+/* Row 2: style + preset selects */
+.topbar-row2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 7px;
+  border-top: 1px solid #334155;
+  flex-wrap: wrap;
+}
+
+/* Row 3: per-section selects, split left / right */
+.topbar-row3 {
+  display: flex;
+  align-items: flex-start;
+  padding: 6px 0 8px;
+  border-top: 1px solid #334155;
+}
+
+.row3-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* matches vs-col width in comparison area */
+.row3-mid {
+  width: 56px;
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  font-size: 12pt;
+  font-weight: 600;
+  color: #f1f5f9;
+  white-space: nowrap;
+}
+
+.topbar-sub {
+  font-size: 8.5pt;
+  color: #64748b;
+}
+
+.topbar-spacer { flex: 1; }
+
+.col-label {
+  font-size: 8pt;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.sec-label {
+  font-size: 7pt;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Style select — larger, brighter */
+.style-select {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 9pt;
+  font-weight: 500;
+  color: #f1f5f9;
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 5px 24px 5px 8px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.style-select:focus { outline: none; border-color: #3b82f6; }
+
+/* Preset + section selects — smaller, dimmer */
+.preset-select, .sec-select {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  padding: 3px 18px 3px 6px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' stroke='%2394a3b8' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 5px center;
+}
+.preset-select:focus, .sec-select:focus { outline: none; border-color: #3b82f6; }
+
+/* Preset select slightly brighter border */
+.preset-select { border-color: #475569; }
+
+.vs-divider {
+  font-size: 9pt;
+  font-weight: 700;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.reset-btn {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 9pt;
+  font-weight: 500;
+  color: #94a3b8;
+  background: #334155;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reset-btn:hover { background: #475569; color: #f1f5f9; }
+
+.swap-btn-inline {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 11pt;
+  background: #334155;
+  border: 1px solid #475569;
+  color: #94a3b8;
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.swap-btn-inline:hover { background: #475569; color: #f1f5f9; }
+.swap-btn-inline:active { transform: scaleX(-1); }
+
+/* ── SERVER WARNING ── */
+.server-warning {
+  display: none;
+  background: #451a03;
+  border-bottom: 1px solid #92400e;
+  padding: 10px 20px;
+  font-size: 9pt;
+  color: #fde68a;
+  line-height: 1.6;
+}
+.server-warning code {
+  background: #78350f;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 9pt;
+  user-select: all;
+  cursor: text;
+}
+
+/* ── COMPARISON LAYOUT ── */
+.comparison {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  padding: 12px 10px;
+  gap: 8px;
+  min-height: 0;
+}
+
+.col-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.verdict-tag {
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  white-space: nowrap;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.iframe-container {
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.iframe-container iframe {
+  display: block;
+  border: none;
+  transform-origin: top left;
+}
+
+.iframe-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  font-size: 9pt;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.vs-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 24px;
+  width: 40px;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.vs-label {
+  font-size: 9pt;
+  font-weight: 700;
+  color: #334155;
+  letter-spacing: 0.05em;
+}
+
+.swap-btn {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 14pt;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #64748b;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  line-height: 1;
+}
+.swap-btn:hover { background: #334155; color: #f1f5f9; border-color: #475569; }
+.swap-btn:active { transform: rotate(180deg); }
+
+/* ── NOTES PANEL ── */
+#notes-tab {
+  position: fixed;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  z-index: 9000;
+  writing-mode: vertical-rl;
+  background: #1e3a5f;
+  color: #93c5fd;
+  border: 1px solid #2563eb;
+  border-right: none;
+  border-radius: 6px 0 0 6px;
+  padding: 12px 6px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 8.5pt;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  user-select: none;
+  transition: background 0.15s;
+}
+#notes-tab:hover { background: #1d4ed8; }
+#notes-tab .dot { display: none; writing-mode: horizontal-tb; font-size: 10pt; margin-top: 4px; }
+#notes-tab.has-notes .dot { display: inline; }
+
+#notes-panel {
+  position: fixed;
+  right: 0; top: 0; bottom: 0;
+  width: 320px;
+  z-index: 9001;
+  background: #0f172a;
+  border-left: 1px solid #1e40af;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', Arial, sans-serif;
+  transform: translateX(100%);
+  transition: transform 0.2s ease;
+}
+#notes-panel.open { transform: translateX(0); }
+
+.notes-header {
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+  padding: 12px 14px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.notes-header-title { font-size: 10pt; font-weight: 600; color: #f1f5f9; flex: 1; }
+.notes-close-btn { background: none; border: none; color: #64748b; font-size: 14pt; cursor: pointer; padding: 0 2px; line-height: 1; }
+.notes-close-btn:hover { color: #f1f5f9; }
+
+.notes-pair-label { padding: 8px 14px 6px; font-size: 7.5pt; color: #64748b; border-bottom: 1px solid #1e293b; flex-shrink: 0; }
+.notes-pair-label strong { color: #94a3b8; font-weight: 600; }
+
+.notes-insert-btn {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 8pt; font-weight: 500;
+  background: #1e293b; border: 1px solid #334155; color: #93c5fd;
+  border-radius: 3px; padding: 4px 10px; margin: 8px 14px 2px;
+  cursor: pointer; align-self: flex-start; flex-shrink: 0;
+}
+.notes-insert-btn:hover { background: #334155; }
+
+#notes-textarea {
+  flex: 1;
+  background: #0f172a; color: #e2e8f0;
+  border: none; border-top: 1px solid #1e293b;
+  padding: 10px 14px;
+  font-family: 'Courier New', monospace; font-size: 8.5pt; line-height: 1.6;
+  resize: none; outline: none;
+}
+#notes-textarea::placeholder { color: #334155; }
+
+.notes-actions { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #1e293b; flex-shrink: 0; }
+.notes-action-btn {
+  font-family: 'Inter', Arial, sans-serif; font-size: 8.5pt; font-weight: 500;
+  padding: 5px 12px; border-radius: 4px; cursor: pointer; border: 1px solid #334155;
+}
+#notes-copy-btn { background: #1e40af; color: #bfdbfe; border-color: #2563eb; }
+#notes-copy-btn:hover { background: #1d4ed8; }
+#notes-clear-btn { background: #1e293b; color: #94a3b8; }
+#notes-clear-btn:hover { background: #334155; color: #f1f5f9; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+  <!-- Row 1: title + reset -->
+  <div class="topbar-row1">
+    <div class="topbar-title">CV Style Comparator</div>
+    <div class="topbar-sub">Per-section selectors · scroll synced · ⇄ to swap</div>
+    <div class="topbar-spacer"></div>
+    <button class="reset-btn" onclick="resetDefaults()">Reset</button>
+  </div>
+
+  <!-- Row 2: style + preset -->
+  <div class="topbar-row2">
+    <span class="col-label">Left:</span>
+    <select class="style-select" id="left-style"></select>
+    <select class="preset-select" id="left-preset"></select>
+
+    <div class="vs-divider" style="margin: 0 4px;">VS</div>
+
+    <span class="col-label">Right:</span>
+    <select class="style-select" id="right-style"></select>
+    <select class="preset-select" id="right-preset"></select>
+
+    <button class="swap-btn-inline" onclick="swapStyles()" title="Swap">⇄</button>
+  </div>
+
+  <!-- Row 3: per-section selects -->
+  <div class="topbar-row3">
+    <div class="row3-side" id="left-sections"></div>
+    <div class="row3-mid"></div>
+    <div class="row3-side" id="right-sections"></div>
+  </div>
+
+</div>
+
+<!-- SERVER WARNING -->
+<div class="server-warning" id="server-warning">
+  ⚠ &nbsp;Opened as a local file — iframes blocked by browser security. Run a local server:<br>
+  <code>cd /Users/girishp/Code/personal-profile/tmp &amp;&amp; python3 -m http.server 8080</code>
+  &nbsp; then open &nbsp;<code>http://localhost:8080/comparator.html</code>
+</div>
+
+<!-- COMPARISON -->
+<div class="comparison">
+
+  <div class="col-wrapper" id="left-col">
+    <div class="verdict-tag" id="left-tag">Baseline</div>
+    <div class="iframe-container" id="left-container">
+      <div class="iframe-loading" id="left-loading">Loading…</div>
+      <iframe id="left-frame" onload="onFrameLoad('left')"></iframe>
+    </div>
+  </div>
+
+  <div class="vs-col">
+    <div class="vs-label">VS</div>
+    <button class="swap-btn" onclick="swapStyles()" title="Swap styles">⇄</button>
+  </div>
+
+  <div class="col-wrapper" id="right-col">
+    <div class="verdict-tag" id="right-tag">★ IC/Staff</div>
+    <div class="iframe-container" id="right-container">
+      <div class="iframe-loading" id="right-loading">Loading…</div>
+      <iframe id="right-frame" onload="onFrameLoad('right')"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<!-- NOTES TAB -->
+<div id="notes-tab" onclick="openNotes()">
+  ✏ Notes
+  <span class="dot">•</span>
+</div>
+
+<!-- NOTES PANEL -->
+<div id="notes-panel">
+  <div class="notes-header">
+    <span class="notes-header-title">Feedback Notes</span>
+    <button class="notes-close-btn" onclick="closeNotes()" title="Close">×</button>
+  </div>
+  <div class="notes-pair-label">
+    Current comparison:<br>
+    <strong id="notes-pair-display">—</strong>
+  </div>
+  <button class="notes-insert-btn" onclick="insertLabel()">📌 Insert label</button>
+  <textarea id="notes-textarea" placeholder="Type feedback here…&#10;&#10;Click &#34;📌 Insert label&#34; to mark a new comparison."></textarea>
+  <div class="notes-actions">
+    <button class="notes-action-btn" id="notes-copy-btn" onclick="copyNotes()">Copy All</button>
+    <button class="notes-action-btn" id="notes-clear-btn" onclick="clearNotes()">Clear</button>
+  </div>
+</div>
+
+<script src="cv-data.js"></script>
+<script>
+// ── REGISTRY ────────────────────────────────────────────────
+var STYLES = [
+  { file: 'style_01_current',             label: 'Style 1 — Current Reference',              verdict: 'Baseline',          color: '#6b7280' },
+  { file: 'style_02_precision_sans',      label: 'Style 2 — Precision Sans (Inter)',          verdict: '★ IC / Staff',      color: '#15803d' },
+  { file: 'style_03_executive_brief',     label: 'Style 3 — Executive Brief (Libre Bask.)',   verdict: '★ Leadership',      color: '#15803d' },
+  { file: 'style_04_research_production', label: 'Style 4 — Research-Production (Garamond)',  verdict: 'AI Lab',            color: '#1a5f6e' },
+  { file: 'style_05_jake_minimal',        label: 'Style 5 — Jake-Minimal (Palatino)',         verdict: 'Research',          color: '#334155' },
+  { file: 'style_06_roboto_tech',         label: 'Style 6 — Roboto Tech (Roboto)',            verdict: 'FAANG / Big Tech',  color: '#1e293b' },
+  { file: 'style_07_garamond_full_body',  label: 'Style 7 — Garamond Full Body (demo)',       verdict: '⚠ Demo only',      color: '#b45309' },
+  { file: 'style_08_dm_sans_compact',     label: 'Style 8 — DM Sans Compact',                verdict: 'Startup / Fintech', color: '#0d5f6e' },
+  { file: 'style_09_burgundy_accent',     label: 'Style 9 — Burgundy Accent (color test)',    verdict: 'Color test',        color: '#5c1a2a' },
+];
+
+// Dimensions — drives Row 3 selects
+var DIMS = [
+  { key: 'subtitle', label: 'Subtitle', src: function() { return CV_DATA.subtitle; } },
+  { key: 'summary',  label: 'Summary',  src: function() { return CV_DATA.summary; } },
+  { key: 'skills',   label: 'Skills',   src: function() { return CV_DATA.skills; } },
+  { key: 'bullets',  label: 'Bullets',  src: function() { return CV_DATA.experienceBullets; } },
+  { key: 'pubs',     label: 'Pub',      src: function() { return CV_DATA.publications; } },
+  { key: 'order',    label: 'Order',    src: function() { return CV_DATA.sectionOrder; } },
+];
+
+var DEFAULTS = {
+  left:  { styleIdx: 0, presetKey: 'original' },
+  right: { styleIdx: 1, presetKey: 'ic' }
+};
+
+var A4_W = 794, A4_H = 1123;
+
+// Per-side state: { styleIdx, variants }
+var state = { left: null, right: null };
+
+// ── INIT ────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', function() {
+  if (location.protocol === 'file:') {
+    document.getElementById('server-warning').style.display = 'block';
+  }
+
+  ['left', 'right'].forEach(function(side) {
+    // Style select
+    var styleSel = document.getElementById(side + '-style');
+    STYLES.forEach(function(s, i) {
+      var opt = document.createElement('option');
+      opt.value = i; opt.textContent = s.label;
+      styleSel.appendChild(opt);
+    });
+    styleSel.addEventListener('change', function() { onStyleChange(side); });
+
+    // Preset select
+    var presetSel = document.getElementById(side + '-preset');
+    Object.keys(CV_PRESETS).forEach(function(k) {
+      var opt = document.createElement('option');
+      opt.value = k; opt.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+      presetSel.appendChild(opt);
+    });
+    // 'Custom' option — hidden initially
+    var customOpt = document.createElement('option');
+    customOpt.value = 'custom'; customOpt.textContent = 'Custom';
+    customOpt.disabled = true; customOpt.style.display = 'none';
+    presetSel.appendChild(customOpt);
+    presetSel.addEventListener('change', function() { onPresetChange(side); });
+
+    // Section selects (Row 3)
+    buildSectionSelects(side);
+  });
+
+  loadNotesFromStorage();
+  resetDefaults();
+
+  window.addEventListener('resize', function() {
+    updateScale('left'); updateScale('right');
+  });
+
+  window.addEventListener('beforeunload', function(e) {
+    var ta = document.getElementById('notes-textarea');
+    if (ta && ta.value.trim() && !notesCopied) e.returnValue = '';
+  });
+
+  var ta = document.getElementById('notes-textarea');
+  if (ta) {
+    ta.addEventListener('input', function() {
+      localStorage.setItem('comparator_notes', ta.value);
+      notesCopied = false;
+      updateNotesTab();
+    });
+  }
+});
+
+// ── BUILD SECTION SELECTS ────────────────────────────────────
+function buildSectionSelects(side) {
+  var container = document.getElementById(side + '-sections');
+  container.innerHTML = '';
+
+  DIMS.forEach(function(dim) {
+    var src = dim.src();
+
+    var lbl = document.createElement('span');
+    lbl.className = 'sec-label';
+    lbl.textContent = dim.label + ':';
+    container.appendChild(lbl);
+
+    var sel = document.createElement('select');
+    sel.className = 'sec-select';
+    sel.id = side + '-sec-' + dim.key;
+
+    Object.keys(src.options).forEach(function(k) {
+      var opt = document.createElement('option');
+      opt.value = k;
+      opt.textContent = src.labels ? (src.labels[k] || k) : k;
+      sel.appendChild(opt);
+    });
+
+    sel.addEventListener('change', function() { onSectionChange(side, dim.key, sel.value); });
+    container.appendChild(sel);
+  });
+}
+
+// ── STATE HELPERS ────────────────────────────────────────────
+function cloneVariants(v) {
+  return { subtitle: v.subtitle, summary: v.summary, skills: v.skills, bullets: v.bullets, pubs: v.pubs, order: v.order };
+}
+
+function getPresetKey(variants) {
+  for (var k in CV_PRESETS) {
+    var p = CV_PRESETS[k];
+    if (Object.keys(p).every(function(pk) { return p[pk] === variants[pk]; })) return k;
+  }
+  return 'custom';
+}
+
+function syncSelectsFromVariants(side, variants) {
+  DIMS.forEach(function(dim) {
+    var sel = document.getElementById(side + '-sec-' + dim.key);
+    if (sel) sel.value = variants[dim.key];
+  });
+  syncPresetSelect(side, variants);
+}
+
+function syncPresetSelect(side, variants) {
+  var sel = document.getElementById(side + '-preset');
+  var key = getPresetKey(variants);
+  // show/hide custom option
+  var customOpt = sel.querySelector('option[value="custom"]');
+  if (key === 'custom') {
+    customOpt.style.display = '';
+    sel.value = 'custom';
+  } else {
+    customOpt.style.display = 'none';
+    sel.value = key;
+  }
+}
+
+// ── EVENT HANDLERS ───────────────────────────────────────────
+function onStyleChange(side) {
+  var styleIdx = parseInt(document.getElementById(side + '-style').value);
+  state[side].styleIdx = styleIdx;
+  loadIframe(side);
+}
+
+function onPresetChange(side) {
+  var key = document.getElementById(side + '-preset').value;
+  if (!CV_PRESETS[key]) return;
+  state[side].variants = cloneVariants(CV_PRESETS[key]);
+  syncSelectsFromVariants(side, state[side].variants);
+  loadIframe(side);
+}
+
+function onSectionChange(side, dimKey, value) {
+  state[side].variants[dimKey] = value;
+  syncPresetSelect(side, state[side].variants);
+  loadIframe(side);
+}
+
+// ── LOAD IFRAME ──────────────────────────────────────────────
+function loadIframe(side) {
+  var s = STYLES[state[side].styleIdx];
+  var v = state[side].variants;
+
+  var tag = document.getElementById(side + '-tag');
+  tag.textContent = s.verdict;
+  tag.style.color = s.color;
+  tag.style.borderColor = s.color + '55';
+  tag.style.background  = s.color + '18';
+
+  document.getElementById(side + '-loading').style.opacity = '1';
+  framesReady = 0;
+
+  var params = 'bar=0' +
+    '&subtitle=' + encodeURIComponent(v.subtitle) +
+    '&summary='  + encodeURIComponent(v.summary)  +
+    '&skills='   + encodeURIComponent(v.skills)   +
+    '&bullets='  + encodeURIComponent(v.bullets)  +
+    '&pubs='     + encodeURIComponent(v.pubs)     +
+    '&order='    + encodeURIComponent(v.order);
+
+  document.getElementById(side + '-frame').src = 'html/' + s.file + '.html?' + params;
+  updatePairLabel();
+}
+
+// ── IFRAME CALLBACKS ─────────────────────────────────────────
+var framesReady = 0;
+
+function onFrameLoad(side) {
+  updateScale(side);
+  document.getElementById(side + '-loading').style.opacity = '0';
+  framesReady++;
+  if (framesReady >= 2) attachScrollSync();
+}
+
+function updateScale(side) {
+  var container = document.getElementById(side + '-container');
+  var frame = document.getElementById(side + '-frame');
+  var w = container.clientWidth;
+  if (!w) return;
+  var scale = w / A4_W;
+  frame.style.width  = A4_W + 'px';
+  frame.style.height = A4_H + 'px';
+  frame.style.transform = 'scale(' + scale + ')';
+  frame.style.transformOrigin = 'top left';
+  container.style.height = Math.ceil(A4_H * scale) + 'px';
+}
+
+// ── SCROLL SYNC ──────────────────────────────────────────────
+var scrollLock = false;
+
+function attachScrollSync() {
+  var wA, wB;
+  try {
+    wA = document.getElementById('left-frame').contentWindow;
+    wB = document.getElementById('right-frame').contentWindow;
+  } catch(e) { return; }
+  if (!wA || !wB) return;
+
+  wA.addEventListener('scroll', function() {
+    if (scrollLock) return;
+    scrollLock = true;
+    wB.scrollTo(wA.scrollX, wA.scrollY);
+    requestAnimationFrame(function() { scrollLock = false; });
+  }, { passive: true });
+
+  wB.addEventListener('scroll', function() {
+    if (scrollLock) return;
+    scrollLock = true;
+    wA.scrollTo(wB.scrollX, wB.scrollY);
+    requestAnimationFrame(function() { scrollLock = false; });
+  }, { passive: true });
+}
+
+// ── SWAP ────────────────────────────────────────────────────
+function swapStyles() {
+  var tmp = state.left;
+  state.left = state.right;
+  state.right = tmp;
+
+  document.getElementById('left-style').value  = state.left.styleIdx;
+  document.getElementById('right-style').value = state.right.styleIdx;
+  syncSelectsFromVariants('left',  state.left.variants);
+  syncSelectsFromVariants('right', state.right.variants);
+
+  framesReady = 0;
+  loadIframe('left');
+  loadIframe('right');
+}
+
+// ── RESET ────────────────────────────────────────────────────
+function resetDefaults() {
+  state.left  = { styleIdx: DEFAULTS.left.styleIdx,  variants: cloneVariants(CV_PRESETS[DEFAULTS.left.presetKey])  };
+  state.right = { styleIdx: DEFAULTS.right.styleIdx, variants: cloneVariants(CV_PRESETS[DEFAULTS.right.presetKey]) };
+
+  document.getElementById('left-style').value  = state.left.styleIdx;
+  document.getElementById('right-style').value = state.right.styleIdx;
+  syncSelectsFromVariants('left',  state.left.variants);
+  syncSelectsFromVariants('right', state.right.variants);
+
+  framesReady = 0;
+  loadIframe('left');
+  loadIframe('right');
+}
+
+// ── PAIR LABEL ───────────────────────────────────────────────
+function getPairLabel() {
+  var lS = STYLES[state.left.styleIdx];
+  var rS = STYLES[state.right.styleIdx];
+  var lKey = getPresetKey(state.left.variants);
+  var rKey = getPresetKey(state.right.variants);
+  function fmt(s, k) {
+    var name = s ? s.label.replace(/^Style \d+ — /, '').replace(/ \(.*/, '') : '?';
+    var pk = k === 'custom' ? 'Custom' : k.charAt(0).toUpperCase() + k.slice(1);
+    return name + ' · ' + pk;
+  }
+  return fmt(lS, lKey) + '  vs  ' + fmt(rS, rKey);
+}
+
+function updatePairLabel() {
+  var el = document.getElementById('notes-pair-display');
+  if (el) el.textContent = getPairLabel();
+}
+
+// ── NOTES ────────────────────────────────────────────────────
+var notesCopied = false;
+
+function loadNotesFromStorage() {
+  var saved = localStorage.getItem('comparator_notes');
+  if (saved) {
+    document.getElementById('notes-textarea').value = saved;
+    updateNotesTab();
+  }
+}
+
+function updateNotesTab() {
+  var ta = document.getElementById('notes-textarea');
+  var tab = document.getElementById('notes-tab');
+  if (ta && tab) {
+    if (ta.value.trim()) tab.classList.add('has-notes');
+    else tab.classList.remove('has-notes');
+  }
+}
+
+function openNotes() {
+  document.getElementById('notes-panel').classList.add('open');
+  document.getElementById('notes-tab').style.display = 'none';
+  updatePairLabel();
+}
+
+function closeNotes() {
+  document.getElementById('notes-panel').classList.remove('open');
+  document.getElementById('notes-tab').style.display = '';
+}
+
+function insertLabel() {
+  var ta = document.getElementById('notes-textarea');
+  var label = '\n--- ' + getPairLabel() + ' ---\n';
+  ta.value += label;
+  ta.scrollTop = ta.scrollHeight;
+  ta.focus();
+  localStorage.setItem('comparator_notes', ta.value);
+  notesCopied = false;
+  updateNotesTab();
+}
+
+function copyNotes() {
+  var ta = document.getElementById('notes-textarea');
+  var btn = document.getElementById('notes-copy-btn');
+  navigator.clipboard.writeText(ta.value).then(function() {
+    notesCopied = true;
+    btn.textContent = 'Copied ✓';
+    setTimeout(function() { btn.textContent = 'Copy All'; }, 1600);
+  });
+}
+
+function clearNotes() {
+  if (!confirm('Clear all notes? This cannot be undone.')) return;
+  document.getElementById('notes-textarea').value = '';
+  localStorage.removeItem('comparator_notes');
+  notesCopied = false;
+  updateNotesTab();
+}
+</script>
+</body>
+</html>

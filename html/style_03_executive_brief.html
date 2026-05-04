@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Style 3 — Executive Brief · Girishkumar Ponkiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ddd; font-family: 'Source Sans 3', Arial, sans-serif; }
+.page {
+  width: 210mm; min-height: 297mm; background: white;
+  margin: 10mm auto; padding: 16mm 18mm 14mm;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+@media print {
+  body { background: white; padding-top: 0 !important; }
+  .page { margin: 0; box-shadow: none; }
+  #selector-bar { display: none !important; }
+}
+
+/* ── HEADER ── */
+.cv-header { text-align: center; padding-bottom: 8pt; margin-bottom: 9pt; border-bottom: 1.5pt solid #1a2744; }
+.cv-name {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 22pt; font-weight: 700; color: #1a2744;
+  letter-spacing: 0.03em; margin-bottom: 3pt;
+}
+.cv-subtitle { font-size: 11pt; color: #444; font-weight: 600; margin-bottom: 3pt; }
+.cv-contact { font-size: 9pt; color: #595959; margin-bottom: 2pt; }
+.cv-contact a { color: #595959; text-decoration: none; }
+.cv-links { font-size: 9pt; }
+.cv-links a { color: #2a5a8c; text-decoration: none; }
+
+/* ── SECTION HEADERS ── */
+.cv-sec {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  color: #1a2744; font-size: 11pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding-bottom: 3pt; border-bottom: 1pt solid #1a2744;
+  margin-top: 11pt; margin-bottom: 6pt;
+}
+
+/* ── METRIC / IMPACT BLOCK ── */
+.cv-metric-block {
+  border: 1pt solid #1a2744; border-top: 3pt solid #1a2744;
+  padding: 8pt 12pt; margin-bottom: 9pt;
+  font-size: 9pt; color: #1a2744; line-height: 1.55;
+  font-weight: 600; background: #f8f9fd;
+}
+
+/* ── SUMMARY ── */
+.cv-summary { font-size: 9.5pt; line-height: 1.45; }
+
+/* ── SKILLS — paragraph layout ── */
+.cv-sk-row { font-size: 9.5pt; line-height: 1.4; margin-bottom: 3.5pt; }
+.cv-sk-cat { font-weight: 700; color: #1a2744; }
+.cv-sk-cat::after { content: ": "; }
+
+/* ── EXPERIENCE ── */
+.cv-job { margin-bottom: 7pt; }
+.cv-job-hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1pt; }
+.cv-job-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 10.5pt; font-weight: 700; color: #1a2744;
+}
+.cv-jco { color: #2a5a8c; font-weight: 600; font-family: 'Source Sans 3', Arial, sans-serif; }
+.cv-job-dates { font-size: 8.5pt; color: #595959; font-style: italic; }
+.cv-job-ctx { font-size: 8.5pt; color: #595959; font-style: italic; margin-bottom: 5pt; }
+.cv-bul { margin-left: 14pt; }
+.cv-bul li { font-size: 9.5pt; margin-bottom: 4pt; line-height: 1.45; }
+.cv-bul li strong { font-weight: 700; }
+.cv-bul li a { color: #2a5a8c; text-decoration: none; }
+.cv-earlier { margin-top: 8pt; font-size: 8.5pt; color: #595959; font-style: italic; line-height: 1.4; }
+.cv-earlier-title {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 700; font-size: 10.5pt; font-style: normal;
+  color: #1a2744; margin-right: 4pt;
+}
+
+/* ── PUBLICATIONS ── */
+.cv-pub-meta { font-size: 8.5pt; color: #595959; font-style: italic; margin-bottom: 5pt; }
+.cv-pub-list { list-style: none; padding-left: 0; margin-left: 0; counter-reset: pub-c; }
+.cv-pub { counter-increment: pub-c; font-size: 9pt; margin-bottom: 5pt; line-height: 1.45; padding-left: 22pt; position: relative; }
+.cv-pub::before { content: "[" counter(pub-c) "]"; position: absolute; left: 0; color: #595959; }
+.cv-pub-auth { color: #595959; }
+.cv-pub-ttl { font-weight: 700; }
+.cv-pub-ven { font-style: italic; color: #2a5a8c; }
+.cv-pub-lnk { color: #2a5a8c; text-decoration: none; }
+.cv-pub-note { font-size: 8.5pt; color: #595959; margin-top: 3pt; }
+.cv-pub-summary { font-size: 9.5pt; color: #595959; }
+
+/* ── EDUCATION ── */
+.cv-edu-entry { margin-bottom: 7pt; }
+.cv-edu-deg {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 10.5pt; font-weight: 700; margin-bottom: 1pt; color: #1a2744;
+}
+.cv-edu-inst { font-size: 9.5pt; color: #2a5a8c; margin-bottom: 1pt; }
+.cv-edu-det { font-size: 8.5pt; color: #595959; font-style: italic; }
+.cv-edu-note { font-size: 8.5pt; color: #595959; font-style: italic; }
+
+/* ── LANGUAGES ── */
+.cv-lang { font-size: 9.5pt; }
+</style>
+</head>
+<body>
+<div id="selector-bar"></div>
+<div id="cv-page" class="page"></div>
+<script src="../cv-data.js"></script>
+<script src="../cv-renderer.js"></script>
+<script>
+const STYLE_CONFIG = {
+  id: 3,
+  name: "Executive Brief",
+  defaultPreset: "leadership",
+  features: { metricBlock: true, skillsGrid: false }
+};
+initCV(STYLE_CONFIG);
+</script>
+</body>
+</html>

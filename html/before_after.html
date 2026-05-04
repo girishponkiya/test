@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Before / After — CV Style Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ccc; }
+
+.page {
+  width: 420mm; min-height: 297mm; background: #f0f0f0;
+  margin: 10mm auto; padding: 10mm;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  display: flex; gap: 8mm;
+}
+@media print {
+  body { background: white; }
+  .page { margin: 0; box-shadow: none; width: 420mm; }
+}
+
+.col {
+  flex: 1; background: white; padding: 14mm 14mm 12mm;
+  position: relative;
+}
+
+.col-label {
+  position: absolute; top: 4mm; right: 5mm;
+  font-family: monospace; font-size: 7.5pt; color: #9ca3af;
+  letter-spacing: 0.08em;
+}
+
+/* ── BEFORE (Current) ── */
+.before { font-family: Arial, Helvetica, sans-serif; }
+.b-name { text-align: center; font-size: 22pt; font-weight: bold; color: #1F4E79; margin-bottom: 3pt; }
+.b-title { text-align: center; font-size: 11.5pt; color: #595959; font-style: italic; margin-bottom: 2pt; }
+.b-contact { text-align: center; font-size: 9pt; color: #595959; margin-bottom: 2pt; }
+.b-links { text-align: center; font-size: 9pt; color: #2E75B6; margin-bottom: 5pt; }
+.b-hrule { border: none; border-bottom: 2pt solid #1F4E79; margin-bottom: 8pt; }
+.b-sec { color: #1F4E79; font-size: 10.5pt; font-weight: bold; text-transform: uppercase; border-bottom: 1.5pt solid #2E75B6; padding-bottom: 2pt; margin-top: 10pt; margin-bottom: 4pt; }
+.b-jrow { font-size: 9.5pt; margin-bottom: 1pt; }
+.b-jt { font-weight: bold; font-size: 10.5pt; }
+.b-jc { color: #2E75B6; font-weight: bold; }
+.b-jd { color: #595959; font-style: italic; font-size: 8.5pt; }
+.b-jctx { font-size: 8.5pt; color: #595959; font-style: italic; margin: 1pt 0 4pt; }
+.before ul { margin-left: 16pt; }
+.before ul li { font-size: 9.5pt; margin-bottom: 3.5pt; line-height: 1.4; }
+.b-sk { font-size: 9.5pt; margin-bottom: 3.5pt; line-height: 1.35; }
+
+/* ── AFTER (Recommended Hybrid: Style 2 + Libre Baskerville name) ── */
+.after { font-family: 'Inter', Arial, sans-serif; }
+.a-name { font-family: 'Libre Baskerville', Georgia, serif; font-size: 22pt; font-weight: 700; color: #1F4E79; margin-bottom: 4pt; letter-spacing: 0.01em; }
+.a-name-rule { border: none; border-bottom: 1pt solid #1F4E79; margin-bottom: 5pt; }
+.a-title { font-size: 10.5pt; font-weight: 500; color: #374151; margin-bottom: 3pt; }
+.a-contact { font-size: 8pt; color: #6b7280; margin-bottom: 9pt; }
+.a-metric {
+  background: #EFF6FF; border-left: 3pt solid #1F4E79;
+  padding: 6pt 10pt; margin-bottom: 11pt;
+  font-size: 9pt; font-weight: 600; color: #1F4E79;
+}
+.a-sec {
+  font-size: 8pt; font-weight: 600; text-transform: uppercase; letter-spacing: 0.13em;
+  color: #1F4E79; padding-left: 7pt; border-left: 2.5pt solid #1F4E79;
+  margin-top: 11pt; margin-bottom: 5pt;
+}
+.a-jrow { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1pt; }
+.a-jt { font-size: 10pt; font-weight: 600; color: #111827; }
+.a-jc { color: #1F4E79; }
+.a-jd { font-size: 8.5pt; color: #6b7280; }
+.a-jctx { font-size: 8.5pt; color: #6b7280; margin: 1pt 0 4pt; }
+.after ul { margin-left: 13pt; }
+.after ul li { font-size: 9.5pt; margin-bottom: 4pt; line-height: 1.4; color: #1f2937; }
+.after ul li strong { color: #1F4E79; }
+.a-grid { display: grid; grid-template-columns: 95pt 1fr; gap: 3.5pt 8pt; margin-top: 3pt; }
+.a-sk-cat { font-size: 9pt; font-weight: 600; color: #374151; }
+.a-sk-val { font-size: 9pt; color: #4b5563; line-height: 1.35; }
+
+/* Comparison arrow */
+.arrow-col {
+  display: flex; align-items: center; justify-content: center;
+  width: 10mm; flex-shrink: 0;
+  font-size: 18pt; color: #6b7280;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- BEFORE -->
+  <div class="col before">
+    <div class="col-label">BEFORE · Current (Arial)</div>
+
+    <div class="b-name">Girishkumar Ponkiya</div>
+    <div class="b-title">Data Scientist (Vice President)  |  Applied AI &amp; NLP</div>
+    <div class="b-contact">Mumbai, India · girish.isical@gmail.com · +91-9004009268</div>
+    <div class="b-links">girishp.in · linkedin.com/in/girishponkiya · github.com/girishponkiya · Google Scholar</div>
+    <hr class="b-hrule">
+
+    <div class="b-sec">Professional Summary</div>
+    <p style="font-size:9.5pt;line-height:1.4;margin-bottom:7pt;">Applied AI specialist and NLP practitioner with a Ph.D. from IIT Bombay and 6+ years building production AI systems in the financial industry. Builds LLM infrastructure at ISS STOXX — covering deployment, observability, and optimization — and serves as the organisation's go-to resource for NLP/LLM understanding and adoption, including a company-wide workshop series for software development teams. Published in ACL, EMNLP, and COLING; brings research-grade rigour to practical, scalable AI solutions.</p>
+
+    <div class="b-sec">Technical Skills</div>
+    <div class="b-sk"><strong>Applied NLP / LLMs:</strong> RAG pipelines, NER (spaCy fine-tuning), entity linking, knowledge graphs, text classification, word sense disambiguation</div>
+    <div class="b-sk"><strong>LLM Infrastructure:</strong> vLLM (deployment &amp; monitoring), Telegraf, InfluxDB 2.0, Grafana, xGrammer, Kubernetes, Apache NiFi, Vespa</div>
+    <div class="b-sk"><strong>ML / DL Frameworks:</strong> PyTorch, TensorFlow, Keras, scikit-learn, Hugging Face Transformers (BERT, RoBERTa, T5)</div>
+    <div class="b-sk"><strong>Languages &amp; Data:</strong> Python, C/C++, Java, SQL; Apache Iceberg, JupyterLab, Pandas, Flask</div>
+
+    <div class="b-sec">Professional Experience</div>
+    <div class="b-jrow">
+      <span class="b-jt">Data Scientist (Vice President)</span>
+      <span style="color:#595959;font-size:9.5pt;"> | </span>
+      <span class="b-jc">ISS STOXX</span>
+      <span class="b-jd"> | Mar 2021 – Present</span>
+    </div>
+    <div class="b-jctx">Mumbai, India | Individual contributor; cross-functional AI advisor. AVP → VP Jan 2026.</div>
+    <ul>
+      <li>Deployed and maintain multiple LLMs on internal GPU infrastructure using vLLM (Gemma3:27B), applying FP8 quantization, kv-cache quantization, multi-GPU tensor parallelism; diagnosed CPU-level AVX2/AVX-512 bottleneck that led to a server hardware upgrade. Manager described this as a "break-through moment for my team and the company."</li>
+      <li>Designed and currently delivering company-wide "Introduction to LLM for Software Developers" workshop series (8 sessions planned; 3 delivered as of Mar 2026) using a flipped-classroom format. ~70 participants per live session; additional reach via recordings.</li>
+      <li>Grew the ESG news pipeline's business relevance rate from ~2% to ~35% — analysts now need ~3 reads per relevant article, down from ~50. Led a Japanese-language expansion that raised business relevance for Japanese content from ~9% to ~33%. The pipeline handles ~700K articles/day across 10+ languages.</li>
+      <li>Built and open-sourced vLLM Metrics Dashboard — a Telegraf → InfluxDB 2.0 → Grafana stack monitoring TTFT, throughput, KV-cache utilisation, HTTP responses, and Python GC across 3 vLLM inference instances.</li>
+      <li>Built an AI-driven document processing pipeline for thematic index creation (PoC): PDF → Markdown → LLM summarisation. Business stakeholders validated the output positively.</li>
+    </ul>
+  </div>
+
+  <!-- ARROW -->
+  <div class="arrow-col">→</div>
+
+  <!-- AFTER -->
+  <div class="col after">
+    <div class="col-label">AFTER · Recommended Hybrid (Inter + Libre Baskerville name)</div>
+
+    <div class="a-name">Girishkumar Ponkiya</div>
+    <hr class="a-name-rule">
+    <div class="a-title">Principal-Level Data Scientist · LLM Infrastructure &amp; Production NLP</div>
+    <div class="a-contact">Mumbai, India &nbsp;·&nbsp; girish.isical@gmail.com &nbsp;·&nbsp; girishp.in &nbsp;·&nbsp; linkedin.com/in/girishponkiya &nbsp;·&nbsp; github.com/girishponkiya</div>
+
+    <div class="a-metric">
+      700K articles/day &nbsp;·&nbsp; 2% → 35% relevance lift &nbsp;·&nbsp; ~70 engineers/session &nbsp;·&nbsp; ACL · EMNLP · COLING
+    </div>
+
+    <div class="a-sec">Technical Skills</div>
+    <div class="a-grid">
+      <span class="a-sk-cat">Applied NLP / LLMs</span>
+      <span class="a-sk-val">RAG pipelines, NER (spaCy fine-tuning), entity linking, knowledge graphs</span>
+      <span class="a-sk-cat">LLM Infrastructure</span>
+      <span class="a-sk-val">vLLM, Telegraf, InfluxDB 2.0, Grafana, Kubernetes, NiFi, Vespa</span>
+      <span class="a-sk-cat">ML / DL Frameworks</span>
+      <span class="a-sk-val">PyTorch, Hugging Face Transformers, scikit-learn, TensorFlow</span>
+      <span class="a-sk-cat">Languages &amp; Data</span>
+      <span class="a-sk-val">Python, SQL, C/C++, Java · Iceberg, Pandas, Flask</span>
+    </div>
+
+    <div class="a-sec">Professional Experience</div>
+    <div class="a-jrow">
+      <span class="a-jt"><span class="a-jc">ISS STOXX</span> · Data Scientist (Vice President)</span>
+      <span class="a-jd">Mar 2021 – Present</span>
+    </div>
+    <div class="a-jctx">Technology Innovation Lab · Mumbai · IC; cross-functional AI advisor. Promoted Jan 2026.</div>
+    <ul>
+      <li><strong>AVX2/AVX-512 CPU bottleneck diagnosed</strong> → hardware upgrade; deployed <strong>vLLM</strong> (Gemma3:27B) with FP8 quantization + tensor parallelism. Manager: "break-through moment for my team and the company."</li>
+      <li><strong>~70 engineers upskilled/session</strong> via company-wide LLM series — <strong>RAG</strong>, fine-tuning, agents (8 planned; flipped-classroom).</li>
+      <li><strong>Relevance: 2% → 35%</strong> on 700K-article/day ESG pipeline (10+ languages); Japanese expansion 9% → 33%.</li>
+      <li>Open-sourced <strong>vLLM Metrics Dashboard</strong> (<strong>Telegraf → InfluxDB 2.0 → Grafana</strong>). AI document pipeline (PoC, business validated).</li>
+    </ul>
+
+    <div class="a-sec">Selected Publications</div>
+    <p style="font-size:9pt;color:#4b5563;line-height:1.45;">
+      5 peer-reviewed publications · ACL-IJCNLP 2021, EMNLP 2020, COLING 2018, LREC 2018, ICON 2016<br>
+      <strong style="color:#1F4E79;">~73 citations · h-index 5</strong> &nbsp;(Google Scholar, Apr 2026)
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

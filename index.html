@@ -1,13 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Subdomain - girishp.in</title>
+<meta charset="UTF-8">
+<title>CV Feedback — Girishkumar Ponkiya</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', Arial, sans-serif; background: #f1f5f9; padding: 28px 24px; color: #1e293b; }
+h1 { font-size: 18pt; font-weight: 700; margin-bottom: 3px; }
+.sub { font-size: 9.5pt; color: #64748b; margin-bottom: 8px; line-height: 1.5; }
+.compare-btn {
+  display: inline-block; font-family: 'Inter', Arial, sans-serif;
+  font-size: 10pt; font-weight: 600; color: white;
+  background: #2563eb; padding: 8px 20px; border-radius: 5px;
+  text-decoration: none; margin-bottom: 28px;
+}
+.compare-btn:hover { background: #1d4ed8; }
+.section-label {
+  font-size: 8.5pt; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: #94a3b8; margin: 24px 0 10px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.card {
+  background: white; border-radius: 6px; padding: 14px 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 3px solid #1F4E79;
+}
+.card.teal     { border-top-color: #1a5f6e; }
+.card.dark     { border-top-color: #1a2744; }
+.card.slate    { border-top-color: #1e293b; }
+.card.black    { border-top-color: #000; }
+.card.burgundy { border-top-color: #5c1a2a; }
+.card.amber    { border-top-color: #d97706; }
+.card.dteal    { border-top-color: #0d5f6e; }
+.num { font-size: 7.5pt; font-weight: 600; color: #94a3b8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+.card-title { font-size: 11pt; font-weight: 600; margin-bottom: 4px; }
+.card-sub { font-size: 8.5pt; color: #64748b; margin-bottom: 10px; line-height: 1.5; }
+.tag { display: inline-block; font-size: 7.5pt; background: #f1f5f9; color: #475569; padding: 2px 5px; border-radius: 3px; margin: 1px 2px 1px 0; }
+.preset-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.preset-link {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 8pt; font-weight: 600; color: white;
+  padding: 3px 9px; border-radius: 3px; text-decoration: none;
+  background: #2563eb; white-space: nowrap;
+}
+.preset-link:hover { background: #1d4ed8; }
+.preset-link.demo { background: #92400e; }
+.verdict { font-size: 8pt; font-style: italic; color: #64748b; margin-top: 8px; }
+.verdict.rec { color: #15803d; font-weight: 600; font-style: normal; }
+hr { border: none; border-top: 1px solid #e2e8f0; margin: 20px 0; }
+.feedback-box {
+  background: white; border-radius: 6px; padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-top: 24px;
+}
+.feedback-box h2 { font-size: 11pt; font-weight: 600; margin-bottom: 8px; }
+.feedback-box p { font-size: 9pt; color: #475569; line-height: 1.6; margin-bottom: 8px; }
+.feedback-box ul { font-size: 9pt; color: #475569; line-height: 1.7; padding-left: 18px; }
+.mobile-note { font-size: 8.5pt; color: #94a3b8; margin-top: 8px; font-style: italic; }
+</style>
 </head>
 <body>
-    <h1>test.girishp.in</h1>
-    <p>This is a verification page for the test subdomain hosted on GitHub Pages.</p>
-    <p>Repo: girishponkiya/test</p>
+
+<h1>CV Feedback — Girishkumar Ponkiya</h1>
+<p class="sub">Reviewing layout and content options. Each style has multiple content versions — try them and compare.<br>
+Works best on desktop for side-by-side viewing.</p>
+
+<a class="compare-btn" href="comparator.html">Start Comparing Two Styles →</a>
+
+<div class="section-label">Original + Core Recommendations</div>
+<div class="grid">
+
+  <div class="card">
+    <div class="num">Style 1</div>
+    <div class="card-title">Current Reference</div>
+    <div class="card-sub">Exact reproduction of current CV. Baseline for comparison. Arial, centered header, navy.</div>
+    <div><span class="tag">Arial</span><span class="tag">Navy #1F4E79</span><span class="tag">Centered</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_01_current.html?preset=original">Original</a>
+    </div>
+    <div class="verdict">Baseline — functional but generic</div>
+  </div>
+
+  <div class="card">
+    <div class="num">Style 2</div>
+    <div class="card-title">Precision Sans</div>
+    <div class="card-sub">Primary recommendation for IC/Staff/Principal track. Inter, left-border headers, metric callout block, skills grid.</div>
+    <div><span class="tag">Inter</span><span class="tag">Navy #1F4E79</span><span class="tag">Left-border headers</span><span class="tag">Metric block</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_02_precision_sans.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_02_precision_sans.html?preset=leadership">Leadership</a>
+      <a class="preset-link" href="html/style_02_precision_sans.html?preset=research">Research</a>
+    </div>
+    <div class="verdict rec">★ Recommended primary (IC/Staff)</div>
+  </div>
+
+  <div class="card dark">
+    <div class="num">Style 3</div>
+    <div class="card-title">Executive Brief</div>
+    <div class="card-sub">Recommended for Head of AI / leadership track. Libre Baskerville serif headers, bordered impact box, more whitespace.</div>
+    <div><span class="tag">Libre Baskerville + Source Sans 3</span><span class="tag">Deep navy #1a2744</span><span class="tag">Impact box</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_03_executive_brief.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_03_executive_brief.html?preset=leadership">Leadership</a>
+      <a class="preset-link" href="html/style_03_executive_brief.html?preset=research">Research</a>
+    </div>
+    <div class="verdict rec">★ Recommended for leadership track</div>
+  </div>
+
+</div>
+
+<div class="section-label">Additional Exploration</div>
+<div class="grid">
+
+  <div class="card teal">
+    <div class="num">Style 4</div>
+    <div class="card-title">Research-Production</div>
+    <div class="card-sub">Publications elevated near top. EB Garamond headers, small-caps sections. Scholar-builder framing for AI lab / research roles.</div>
+    <div><span class="tag">EB Garamond + Lato</span><span class="tag">Teal #1a5f6e</span><span class="tag">Pubs elevated</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_04_research_production.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_04_research_production.html?preset=research">Research</a>
+    </div>
+    <div class="verdict">AI lab / research scientist target</div>
+  </div>
+
+  <div class="card black">
+    <div class="num">Style 5</div>
+    <div class="card-title">Jake-Minimal</div>
+    <div class="card-sub">Zero color. Palatino serif. Name left + contact right in two-column header. Maximum whitespace. LaTeX-adjacent feel.</div>
+    <div><span class="tag">Palatino</span><span class="tag">Black/white only</span><span class="tag">No decoration</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_05_jake_minimal.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_05_jake_minimal.html?preset=research">Research</a>
+    </div>
+    <div class="verdict">Anthropic / DeepMind / pure research</div>
+  </div>
+
+  <div class="card slate">
+    <div class="num">Style 6</div>
+    <div class="card-title">Roboto Tech</div>
+    <div class="card-sub">Roboto throughout. Charcoal accent. Short decorative rule under name. Material Design feel.</div>
+    <div><span class="tag">Roboto</span><span class="tag">Charcoal #1e293b</span><span class="tag">Short accent rule</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_06_roboto_tech.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_06_roboto_tech.html?preset=leadership">Leadership</a>
+    </div>
+    <div class="verdict">Google / Meta / large tech targets</div>
+  </div>
+
+  <div class="card amber">
+    <div class="num">Style 7</div>
+    <div class="card-title">Garamond Full Body</div>
+    <div class="card-sub">EB Garamond for headers AND body text. Demonstrates elegance vs. legibility tradeoff at CV body sizes.</div>
+    <div><span class="tag">EB Garamond (all)</span><span class="tag">Deep navy #1a2744</span><span class="tag">Demo only</span></div>
+    <div class="preset-links">
+      <a class="preset-link demo" href="html/style_07_garamond_full_body.html?preset=ic">View Demo</a>
+    </div>
+    <div class="verdict">⚠ Demonstration only — use headers only (see Style 3 or 4)</div>
+  </div>
+
+  <div class="card dteal">
+    <div class="num">Style 8</div>
+    <div class="card-title">DM Sans Compact</div>
+    <div class="card-sub">DM Sans — geometric, less corporate. Two-column header. Deep teal. Tighter spacing. Startup / fintech / product company feel.</div>
+    <div><span class="tag">DM Sans</span><span class="tag">Teal #0d5f6e</span><span class="tag">Two-column header</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_08_dm_sans_compact.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_08_dm_sans_compact.html?preset=leadership">Leadership</a>
+    </div>
+    <div class="verdict">Fintech / startup / Series B+ targets</div>
+  </div>
+
+  <div class="card burgundy">
+    <div class="num">Style 9</div>
+    <div class="card-title">Burgundy Accent</div>
+    <div class="card-sub">Visually identical to Style 2. Only change: deep burgundy replaces all navy. Tests whether navy signals "financial services" too strongly.</div>
+    <div><span class="tag">Inter</span><span class="tag">Burgundy #5c1a2a</span><span class="tag">Color test</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/style_09_burgundy_accent.html?preset=ic">IC Track</a>
+      <a class="preset-link" href="html/style_09_burgundy_accent.html?preset=leadership">Leadership</a>
+    </div>
+    <div class="verdict">Compare directly vs. Style 2</div>
+  </div>
+
+</div>
+
+<hr>
+<div class="section-label">Special</div>
+<div class="grid">
+  <div class="card" style="border-top-color: #7c3aed;">
+    <div class="num">Before / After</div>
+    <div class="card-title">Side-by-Side Comparison</div>
+    <div class="card-sub">Current CV (left) vs. recommended hybrid — Style 2 layout + Libre Baskerville name + thin rule. A4 landscape.</div>
+    <div><span class="tag">A4 landscape</span><span class="tag">Side-by-side</span></div>
+    <div class="preset-links">
+      <a class="preset-link" href="html/before_after.html">Open</a>
+    </div>
+    <div class="verdict rec">Useful quick visual comparison</div>
+  </div>
+</div>
+
+<div class="feedback-box">
+  <h2>Questions to Consider</h2>
+  <p>While reviewing, it helps to think about:</p>
+  <ul>
+    <li>Which layout feels most professional for a senior data scientist role?</li>
+    <li>Does the content clearly communicate the expertise and impact?</li>
+    <li>Which content version (IC Track / Leadership / Research) sounds most compelling?</li>
+    <li>Is there anything that would be worth changing or adding?</li>
+  </ul>
+  <p class="mobile-note">Best viewed on desktop for side-by-side comparisons.</p>
+</div>
+
 </body>
 </html>

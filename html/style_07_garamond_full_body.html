@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Style 7 — Garamond Full Body · Girishkumar Ponkiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ddd; font-family: 'EB Garamond', Georgia, serif; }
+.page {
+  width: 210mm; min-height: 297mm; background: white;
+  margin: 10mm auto; padding: 16mm 18mm 14mm;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+@media print {
+  body { background: white; padding-top: 0 !important; }
+  .page { margin: 0; box-shadow: none; }
+  #selector-bar { display: none !important; }
+}
+
+/* ── HEADER ── */
+.cv-header { text-align: center; padding-bottom: 6pt; margin-bottom: 8pt; border-bottom: 1.5pt solid #1a2744; }
+.cv-name { font-size: 24pt; font-weight: 700; color: #1a2744; letter-spacing: 0.04em; margin-bottom: 2pt; }
+.cv-subtitle { font-size: 12pt; color: #595959; font-style: italic; margin-bottom: 3pt; }
+.cv-contact { font-size: 9.5pt; color: #595959; margin-bottom: 2pt; }
+.cv-contact a { color: #595959; text-decoration: none; }
+.cv-links { font-size: 9.5pt; }
+.cv-links a { color: #1a2744; text-decoration: none; }
+
+/* ── SECTION HEADERS ── */
+.cv-sec {
+  color: #1a2744; font-size: 11.5pt; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  font-variant: small-caps;
+  border-bottom: 1pt solid #1a2744;
+  padding-bottom: 2pt; margin-top: 10pt; margin-bottom: 5pt;
+}
+
+/* ── METRIC BLOCK (hidden — pure Garamond demo) ── */
+.cv-metric-block { display: none; }
+
+/* ── SUMMARY ── */
+.cv-summary { font-size: 10pt; line-height: 1.5; }
+
+/* ── SKILLS — paragraph layout ── */
+.cv-sk-row { font-size: 10pt; line-height: 1.45; margin-bottom: 3.5pt; }
+.cv-sk-cat { font-weight: 700; }
+.cv-sk-cat::after { content: ": "; }
+
+/* ── EXPERIENCE ── */
+.cv-job { margin-bottom: 7pt; }
+.cv-job-hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1pt; }
+.cv-job-title { font-size: 11pt; font-weight: 700; }
+.cv-jco { color: #1a2744; font-weight: 700; }
+.cv-job-dates { font-size: 9pt; color: #595959; font-style: italic; }
+.cv-job-ctx { font-size: 9pt; color: #595959; font-style: italic; margin-bottom: 4pt; }
+.cv-bul { margin-left: 14pt; }
+.cv-bul li { font-size: 10pt; margin-bottom: 4pt; line-height: 1.5; }
+.cv-bul li strong { font-weight: 700; }
+.cv-bul li a { color: #1a2744; text-decoration: none; }
+.cv-earlier { margin-top: 8pt; font-size: 9pt; color: #595959; font-style: italic; line-height: 1.45; }
+.cv-earlier-title { font-weight: 700; font-size: 11pt; font-style: normal; color: #000; margin-right: 4pt; }
+
+/* ── PUBLICATIONS ── */
+.cv-pub-meta { font-size: 9pt; color: #595959; font-style: italic; margin-bottom: 5pt; }
+.cv-pub-list { list-style: none; padding-left: 0; margin-left: 0; counter-reset: pub-c; }
+.cv-pub { counter-increment: pub-c; font-size: 9.5pt; margin-bottom: 5pt; line-height: 1.5; padding-left: 22pt; position: relative; }
+.cv-pub::before { content: "[" counter(pub-c) "]"; position: absolute; left: 0; color: #595959; }
+.cv-pub-auth { color: #595959; }
+.cv-pub-ttl { font-weight: 700; }
+.cv-pub-ven { font-style: italic; color: #1a2744; }
+.cv-pub-lnk { color: #1a2744; text-decoration: none; }
+.cv-pub-note { font-size: 9pt; color: #595959; margin-top: 3pt; }
+.cv-pub-summary { font-size: 10pt; color: #595959; }
+
+/* ── EDUCATION ── */
+.cv-edu-entry { margin-bottom: 7pt; }
+.cv-edu-deg { font-size: 11pt; font-weight: 700; margin-bottom: 1pt; }
+.cv-edu-inst { font-size: 10pt; color: #1a2744; margin-bottom: 1pt; }
+.cv-edu-det { font-size: 9pt; color: #595959; font-style: italic; }
+.cv-edu-note { font-size: 9pt; color: #595959; font-style: italic; }
+
+/* ── LANGUAGES ── */
+.cv-lang { font-size: 10pt; }
+</style>
+</head>
+<body>
+<div id="selector-bar"></div>
+<div id="cv-page" class="page"></div>
+<script src="../cv-data.js"></script>
+<script src="../cv-renderer.js"></script>
+<script>
+const STYLE_CONFIG = {
+  id: 7,
+  name: "Garamond Full Body",
+  defaultPreset: "ic",
+  demoNote: "Demo only — EB Garamond for all text. Elegant but body text legibility is lower than Inter/Roboto at small sizes. Use for headers only (see Style 3 or 4).",
+  features: { metricBlock: false, skillsGrid: false }
+};
+initCV(STYLE_CONFIG);
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Style 4 — Research-Production · Girishkumar Ponkiya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #ddd; font-family: 'Lato', Arial, sans-serif; }
+.page {
+  width: 210mm; min-height: 297mm; background: white;
+  margin: 10mm auto; padding: 16mm 18mm 14mm;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+@media print {
+  body { background: white; padding-top: 0 !important; }
+  .page { margin: 0; box-shadow: none; }
+  #selector-bar { display: none !important; }
+}
+
+/* ── HEADER ── */
+.cv-header { text-align: center; padding-bottom: 7pt; margin-bottom: 8pt; border-bottom: 1.5pt solid #1a5f6e; }
+.cv-name {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 23pt; font-weight: 600; color: #1a5f6e;
+  letter-spacing: 0.02em; margin-bottom: 3pt;
+}
+.cv-subtitle { font-size: 10.5pt; color: #444; font-weight: 700; margin-bottom: 3pt; letter-spacing: 0.01em; }
+.cv-contact { font-size: 9pt; color: #595959; margin-bottom: 2pt; }
+.cv-contact a { color: #595959; text-decoration: none; }
+.cv-links { font-size: 9pt; }
+.cv-links a { color: #1a5f6e; text-decoration: none; }
+
+/* ── SECTION HEADERS ── */
+.cv-sec {
+  font-family: 'EB Garamond', Georgia, serif;
+  color: #1a5f6e; font-size: 10.5pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  font-variant: small-caps;
+  border-bottom: 1pt solid #1a5f6e;
+  padding-bottom: 2pt; margin-top: 10pt; margin-bottom: 5pt;
+}
+
+/* ── METRIC BLOCK ── */
+.cv-metric-block {
+  background: #f0f7f8; border-left: 3pt solid #1a5f6e;
+  padding: 7pt 12pt; font-weight: 700; color: #1a5f6e;
+  font-size: 9pt; margin-bottom: 8pt; line-height: 1.5;
+}
+
+/* ── SUMMARY ── */
+.cv-summary { font-size: 9.5pt; line-height: 1.45; }
+
+/* ── SKILLS — grid layout ── */
+.cv-skills {
+  display: grid; grid-template-columns: 110pt 1fr;
+  gap: 3.5pt 8pt; font-size: 9.5pt;
+}
+.cv-sk-row { display: contents; }
+.cv-sk-cat { font-weight: 700; color: #1a5f6e; align-self: start; }
+.cv-sk-val { line-height: 1.35; }
+
+/* ── EXPERIENCE ── */
+.cv-job { margin-bottom: 6pt; }
+.cv-job-hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1pt; }
+.cv-job-title { font-size: 10.5pt; font-weight: 700; }
+.cv-jco { color: #1a5f6e; font-weight: 700; }
+.cv-job-dates { font-size: 8.5pt; color: #595959; font-style: italic; }
+.cv-job-ctx { font-size: 8.5pt; color: #595959; font-style: italic; margin-bottom: 4pt; }
+.cv-bul { margin-left: 14pt; }
+.cv-bul li { font-size: 9.5pt; margin-bottom: 3.5pt; line-height: 1.4; }
+.cv-bul li strong { font-weight: 700; }
+.cv-bul li a { color: #1a5f6e; text-decoration: none; }
+.cv-earlier { margin-top: 8pt; font-size: 8.5pt; color: #595959; font-style: italic; line-height: 1.4; }
+.cv-earlier-title { font-weight: 700; font-size: 10pt; font-style: normal; color: #000; margin-right: 4pt; }
+
+/* ── PUBLICATIONS — elevated styling ── */
+.cv-pub-meta { font-size: 8.5pt; color: #595959; font-style: italic; margin-bottom: 5pt; }
+.cv-pub-list { list-style: none; padding-left: 0; margin-left: 0; counter-reset: pub-c; }
+.cv-pub { counter-increment: pub-c; font-size: 9pt; margin-bottom: 5pt; line-height: 1.45; padding-left: 22pt; position: relative; }
+.cv-pub::before { content: "[" counter(pub-c) "]"; position: absolute; left: 0; color: #1a5f6e; font-weight: 700; }
+.cv-pub-auth { color: #595959; }
+.cv-pub-ttl { font-weight: 700; }
+.cv-pub-ven { font-style: italic; color: #1a5f6e; }
+.cv-pub-lnk { color: #1a5f6e; text-decoration: none; }
+.cv-pub-note { font-size: 8.5pt; color: #595959; margin-top: 3pt; }
+.cv-pub-summary { font-size: 9.5pt; color: #595959; }
+
+/* ── EDUCATION ── */
+.cv-edu-entry { margin-bottom: 7pt; }
+.cv-edu-deg { font-size: 10.5pt; font-weight: 700; margin-bottom: 1pt; }
+.cv-edu-inst { font-size: 9.5pt; color: #1a5f6e; margin-bottom: 1pt; }
+.cv-edu-det { font-size: 8.5pt; color: #595959; font-style: italic; }
+.cv-edu-note { font-size: 8.5pt; color: #595959; font-style: italic; }
+
+/* ── LANGUAGES ── */
+.cv-lang { font-size: 9.5pt; }
+</style>
+</head>
+<body>
+<div id="selector-bar"></div>
+<div id="cv-page" class="page"></div>
+<script src="../cv-data.js"></script>
+<script src="../cv-renderer.js"></script>
+<script>
+const STYLE_CONFIG = {
+  id: 4,
+  name: "Research-Production",
+  defaultPreset: "research",
+  features: { metricBlock: true, skillsGrid: true }
+};
+initCV(STYLE_CONFIG);
+</script>
+</body>
+</html>
